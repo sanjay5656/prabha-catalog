@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 import os
 
 from backend.database import init_db
+from backend.routes import admin as admin_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -19,6 +20,8 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan
 )
+
+app.include_router(admin_router.router)
 
 # Serve frontend files as static files
 app.mount("/static", StaticFiles(directory="frontend"), name="static")
