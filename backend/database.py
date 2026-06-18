@@ -51,7 +51,7 @@ def init_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT NOT NULL UNIQUE,
             password_hash TEXT NOT NULL,
-            created_at TEXT DEFAULT (datatime('now'))
+            created_at TEXT DEFAULT (datetime('now'))
         )
     """)
 
